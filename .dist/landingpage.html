@@ -1,0 +1,382 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FoodCare - Healthy Food Delivery</title>
+
+    <!-- Tailwind CDN + Animations -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+        theme: {
+            extend: {
+            animation: {
+                fadeIn: "fadeIn 1.3s ease-in-out",
+                slideUp: "slideUp 1s ease-out",
+            },
+            keyframes: {
+                fadeIn: {
+                "0%": { opacity: 0 },
+                "100%": { opacity: 1 },
+                },
+                slideUp: {
+                "0%": { opacity: 0, transform: "translateY(40px)" },
+                "100%": { opacity: 1, transform: "translateY(0)" },
+                },
+            },
+            },
+        },
+        };
+    </script>
+    </head>
+
+    <body class="bg-white text-gray-800">
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full bg-white shadow z-50 animate-fadeIn">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+        <h1 class="text-3xl font-bold text-green-600">FoodHealthCare</h1>
+
+        <ul class="hidden md:flex space-x-8 text-lg">
+            <li><a href="#home" class="hover:text-green-600 transition">Home</a></li>
+            <li><a href="#menu" class="hover:text-green-600 transition">Menu</a></li>
+            <li><a href="#about" class="hover:text-green-600 transition">About</a></li>
+            <li><a href="#contact" class="hover:text-green-600 transition">Contact</a></li>
+        </ul>
+
+        <div class="relative hidden md:block">
+            <button id="dropdownBtn"
+            class="bg-green-600 text-white px-5 py-2 rounded-lg font-semibold hover:bg-green-700 flex items-center gap-2 transition">
+            Menu
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+            </button>
+
+            <div id="dropdownMenu"
+            class="hidden absolute right-0 mt-2 w-48 bg-white shadow-lg border rounded-lg overflow-hidden animate-fadeIn">
+            <a href="#menu" class="block px-4 py-2 hover:bg-gray-100">Daftar Menu</a>
+            <a href="#promo" class="block px-4 py-2 hover:bg-gray-100">Promo Hari Ini</a>
+            <a href="#order" class="block px-4 py-2 hover:bg-gray-100">Pesanan Saya</a>
+            <hr />
+            <a href="#logout" class="block px-4 py-2 text-red-600 hover:bg-gray-100">Logout</a>
+            </div>
+        </div>
+
+        <button id="mobileBtn" class="md:hidden">
+            <svg class="w-8 h-8" fill="none" stroke="green" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t shadow animate-fadeIn">
+        <ul class="flex flex-col py-3 space-y-3 px-6 text-lg">
+            <li><a href="#home" class="hover:text-green-600">Home</a></li>
+            <li><a href="#menu" class="hover:text-green-600">Menu</a></li>
+            <li><a href="#about" class="hover:text-green-600">About</a></li>
+            <li><a href="#contact" class="hover:text-green-600">Contact</a></li>
+            <hr />
+            <a href="#promo" class="block hover:text-green-600">Promo Hari Ini</a>
+            <a href="#order" class="block hover:text-green-600">Pesanan Saya</a>
+        </ul>
+        </div>
+    </nav>
+
+    <script>
+        // Desktop Dropdown
+        const btn = document.getElementById("dropdownBtn");
+        const menu = document.getElementById("dropdownMenu");
+
+        btn.addEventListener("click", () => menu.classList.toggle("hidden"));
+        window.addEventListener("click", e => {
+        if (!btn.contains(e.target) && !menu.contains(e.target)) menu.classList.add("hidden");
+        });
+
+        // Mobile Menu
+        const mobileBtn = document.getElementById("mobileBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+        mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+    </script>
+
+    <!-- HOME -->
+    <section id="home" class="pt-28 pb-16 px-6 max-w-7xl mx-auto flex flex-col md:flex-row items-center animate-slideUp">
+
+        <div class="md:w-1/2">
+        <h2 class="text-5xl font-bold leading-tight mb-5">Makanan Sehat,<br />Rasa Lezat
+        </h2>
+
+        <p class="text-lg mb-6 text-gray-600">FoodCare menghadirkan makanan sehat dengan bahan segar dan proses masak profesional.</p>
+
+        <a href="#menu" class="bg-green-600 text-white px-6 py-3 rounded-lg text-lg font-semibold hover:bg-green-700 transition">
+            Lihat Menu
+        </a>
+        </div>
+
+        <div class="md:w-1/2 mt-10 md:mt-0">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836"
+            class="rounded-2xl shadow-lg w-full object-cover animate-fadeIn" />
+        </div>
+    </section>
+
+    <!-- PROMO HARI INI -->
+<section id="promo" class="py-24 bg-white animate-slideUp">
+  <h2 class="text-center text-4xl font-extrabold mb-4 text-gray-800">
+    Promo <span class="text-green-600">Hari Ini</span>
+  </h2>
+  <p class="text-center text-gray-600 mb-14 text-lg">
+    Dapatkan diskon spesial hanya untuk hari ini!
+  </p>
+
+  <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-10 px-6">
+
+    <!-- PROMO CARD 1 -->
+    <div class="bg-gradient-to-br from-green-50 to-white shadow-xl border rounded-2xl overflow-hidden hover:-translate-y-2 transition duration-300">
+      <img src="https://i.pinimg.com/736x/e5/32/58/e53258fa51850b8368c83eb0398694c5.jpg"
+           class="w-full h-56 object-cover" />
+
+      <div class="p-6">
+        <span class="bg-green-600 text-white px-3 py-1 text-sm rounded-full">Diskon 20%</span>
+
+        <h3 class="text-2xl font-bold mt-4">Oatmeal Bowl</h3>
+        <p class="text-gray-600 mt-2">Menu sehat kaya nutrisi dengan potongan spesial hari ini.</p>
+
+        <div class="mt-4">
+          <p class="text-gray-400 line-through">Rp 40.000</p>
+          <p class="text-green-600 font-extrabold text-2xl">Rp 32.000</p>
+        </div>
+
+        <button class="mt-5 w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition">
+          Ambil Promo
+        </button>
+      </div>
+    </div>
+
+    <!-- PROMO CARD 2 -->
+    <div class="bg-gradient-to-br from-green-50 to-white shadow-xl border rounded-2xl overflow-hidden hover:-translate-y-2 transition duration-300">
+      <img src="https://i.pinimg.com/1200x/17/6b/5c/176b5c915b29d50392fb4a00d27c006f.jpg"
+           class="w-full h-56 object-cover" />
+
+      <div class="p-6">
+        <span class="bg-green-600 text-white px-3 py-1 text-sm rounded-full">Diskon 30%</span>
+
+        <h3 class="text-2xl font-bold mt-4">Fruit Smoothie Fresh</h3>
+        <p class="text-gray-600 mt-2">Smoothie segar pilihan terbaik untuk meningkatkan energi.</p>
+
+        <div class="mt-4">
+          <p class="text-gray-400 line-through">Rp 25.000</p>
+          <p class="text-green-600 font-extrabold text-2xl">Rp 17.500</p>
+        </div>
+
+        <button class="mt-5 w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition">
+          Ambil Promo
+        </button>
+      </div>
+    </div>
+
+    <!-- PROMO CARD 3 -->
+    <div class="bg-gradient-to-br from-green-50 to-white shadow-xl border rounded-2xl overflow-hidden hover:-translate-y-2 transition duration-300">
+      <img src="https://i.pinimg.com/1200x/cb/61/2d/cb612d262837ae58955f0712558c3a51.jpg"
+           class="w-full h-56 object-cover" />
+
+      <div class="p-6">
+        <span class="bg-green-600 text-white px-3 py-1 text-sm rounded-full">Diskon 15%</span>
+
+        <h3 class="text-2xl font-bold mt-4">Grilled Salmon Plate</h3>
+        <p class="text-gray-600 mt-2">Salmon panggang sehat, cocok untuk makan siang bertenaga.</p>
+
+        <div class="mt-4">
+          <p class="text-gray-400 line-through">Rp 55.000</p>
+          <p class="text-green-600 font-extrabold text-2xl">Rp 46.700</p>
+        </div>
+
+        <button class="mt-5 w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition">
+          Ambil Promo
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- MENU -->
+    <section id="menu" class="py-20 bg-gray-100 animate-slideUp">
+    <h2 class="text-center text-4xl font-bold mb-12">Menu Populer</h2>
+
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8">
+
+        <!-- CARD 1 -->
+        <div class="bg-white rounded-xl shadow-lg p-5 hover:scale-105 transition duration-300 animate-fadeIn">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd"
+            class="rounded-xl h-56 w-full object-cover" />
+        <h3 class="text-xl font-bold mt-4">Fresh Salad Bowl</h3>
+        <p class="text-gray-600 mt-2">Sayuran segar dan dressing spesial.</p>
+        <p class="text-green-600 font-bold mt-3 text-lg">Rp 35.000</p>
+        <button class="w-full bg-green-600 text-white py-2 rounded-lg mt-4 hover:bg-green-700 transition">Pesan</button>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="bg-white rounded-xl shadow-lg p-5 hover:scale-105 transition duration-300 animate-fadeIn">
+        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092"
+            class="rounded-xl h-56 w-full object-cover" />
+        <h3 class="text-xl font-bold mt-4">Grilled Chicken Meal</h3>
+        <p class="text-gray-600 mt-2">Ayam panggang rendah lemak.</p>
+        <p class="text-green-600 font-bold mt-3 text-lg">Rp 45.000</p>
+        <button class="w-full bg-green-600 text-white py-2 rounded-lg mt-4 hover:bg-green-700 transition">Pesan</button>
+        </div>
+
+        <!-- CARD 3 (gambar smoothie baru → pasti muncul) -->
+        <div class="bg-white rounded-xl shadow-lg p-5 hover:scale-105 transition duration-300 animate-fadeIn">
+        <img src="https://i.pinimg.com/1200x/a8/5d/ef/a85def7c42918795f1a7522606b61add.jpg"
+            class="rounded-xl h-56 w-full object-cover" />
+        <h3 class="text-xl font-bold mt-4">Berry Smoothie</h3>
+        <p class="text-gray-600 mt-2">Minuman sehat kaya vitamin.</p>
+        <p class="text-green-600 font-bold mt-3 text-lg">Rp 25.000</p>
+        <button class="w-full bg-green-600 text-white py-2 rounded-lg mt-4 hover:bg-green-700 transition">Pesan</button>
+        </div>
+
+    </div>
+    </section>
+
+
+    <!-- ABOUT -->
+    <section id="about" class="py-20 max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center animate-slideUp">
+
+        <div class="md:w-1/2">
+        <h2 class="text-4xl font-bold mb-6">Mengapa FoodHealthCare?</h2>
+        <p class="text-lg text-gray-600">
+            FoodCare menyediakan makanan sehat berkualitas dari bahan terbaik.
+            Kami berkomitmen untuk mendukung gaya hidup sehat Anda dengan pilihan menu yang lezat dan bergizi.
+            
+        </p>
+        </div>
+
+        <div class="md:w-1/2 mt-10 md:mt-0">
+        <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e"
+            class="rounded-2xl shadow-lg w-full object-cover animate-fadeIn" />
+        </div>
+    </section>
+
+    <!-- CONTACT PREMIUM SECTION -->
+    <section id="contact" class="py-24 bg-gradient-to-br from-green-50 to-white animate-slideUp">
+    <h2 class="text-center text-4xl font-extrabold mb-14 text-gray-800">Hubungi <span class="text-green-600">FoodHealthCare</span></h2>
+
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 px-6">
+
+        <!-- LEFT CONTACT INFO -->
+        <div class="bg-white shadow-xl rounded-2xl p-10 border border-gray-100">
+        <h3 class="text-2xl font-bold text-gray-800 mb-6">Informasi Kontak</h3>
+
+        <!-- Info box -->
+        <div class="space-y-6 text-gray-700">
+
+            <!-- Phone -->
+            <div class="flex items-center gap-4">
+            <div class="bg-green-100 text-green-600 p-3 rounded-xl">
+                📞
+            </div>
+            <div>
+                <p class="font-semibold text-lg">Telepon</p>
+                <p>+62 812-3456-7890</p>
+            </div>
+            </div>
+
+            <!-- Email -->
+            <div class="flex items-center gap-4">
+            <div class="bg-green-100 text-green-600 p-3 rounded-xl">
+                ✉️
+            </div>
+            <div>
+                <p class="font-semibold text-lg">Email</p>
+                <p>contact@foodcare.com</p>
+            </div>
+            </div>
+
+            <!-- Address -->
+            <div class="flex items-center gap-4">
+            <div class="bg-green-100 text-green-600 p-3 rounded-xl">
+                📍
+            </div>
+            <div>
+                <p class="font-semibold text-lg">Alamat</p>
+                <p>Jl. Sehat No. 12, Jakarta</p>
+            </div>
+            </div>
+
+        </div>
+
+        <!-- Social icons -->
+        <div class="mt-10">
+            <p class="font-semibold mb-3 text-gray-800">Ikuti Kami</p>
+            <div class="flex gap-4">
+            <a href="#" class="text-gray-600 hover:text-green-600 text-2xl">🌐</a>
+            <a href="#" class="text-gray-600 hover:text-green-600 text-2xl">📘</a>
+            <a href="#" class="text-gray-600 hover:text-green-600 text-2xl">📸</a>
+            </div>
+        </div>
+        </div>
+
+        <!-- RIGHT CONTACT FORM -->
+        <div class="bg-white shadow-xl rounded-2xl p-10 border border-gray-100">
+        <h3 class="text-2xl font-bold text-gray-800 mb-6">Kirim Pesan</h3>
+
+        <form 
+            action="https://formsubmit.co/YOUR_EMAIL_HERE" 
+            method="POST"
+            class="space-y-6"
+        >
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="box">
+
+            <div>
+            <label class="block font-semibold mb-2">Nama Lengkap</label>
+            <input 
+                type="text" 
+                name="nama"
+                required
+                class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-600 outline-none bg-gray-50"
+            >
+            </div>
+
+            <div>
+            <label class="block font-semibold mb-2">Email</label>
+            <input 
+                type="email" 
+                name="email"
+                required
+                class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-600 outline-none bg-gray-50"
+            >
+            </div>
+
+            <div>
+            <label class="block font-semibold mb-2">Pesan</label>
+            <textarea 
+                name="pesan"
+                rows="6"
+                required
+                class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-600 outline-none bg-gray-50"
+            ></textarea>
+            </div>
+
+            <button 
+            type="submit"
+            class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold text-lg hover:bg-green-700 transition">
+            Kirim Pesan
+            </button>
+        </form>
+        </div>
+
+    </div>
+    </section>
+
+
+    <footer id="contact" class="bg-green-600 text-white py-6 text-center animate-fadeIn">
+        © 2025 FoodCare — Healthy Food Delivery
+    </footer>
+
+    </body>
+    </html>
